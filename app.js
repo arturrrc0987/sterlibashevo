@@ -185,32 +185,10 @@ async function loadLayer3() {
 }
 async function loadLayer4() {
   try {
-    removeCurrentLayer();
-    updateInfo('Загрузка sentinal.tif…');
-
-    if (!geoTiffLayer4) {
-      geoTiffLayer4 = await createGeoTiffLayer(
-        'sentinal.tif',
-        [1, 2, 3],
-        { opacity: 0.9 }
-      );
-    }
-
-    showLayer(
-      geoTiffLayer4,
-      'layer4',
-      'Снимок Sentinel'
-    );
-
-    await fitToGeoTIFF(
-      geoTiffLayer4.getSource(),
-      'sentinal.tif'
-    );
-
-  } catch (e) {
-    console.error(e);
-    updateInfo('Ошибка Sentinel: ' + e.message);
-  }
+    removeCurrentLayer(); updateInfo('Загрузка Sentinal.tif…');
+    if (!geoTiffLayer4) geoTiffLayer4 = await createGeoTiffLayer('Sentinal.tif');
+    showLayer(geoTiffLayer4, 'layer4', 'Sentinal.tif'); fitToGeoTIFF(geoTiffLayer4.getSource(), 'Sentinal.tif');
+  } catch (e) { console.error(e); updateInfo('Ошибка Sentinal.tif: ' + e.message); }
 }
 async function loadLayer5() {
   try {
